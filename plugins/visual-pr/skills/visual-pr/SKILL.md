@@ -23,7 +23,7 @@ Create or update the pull request for the current task with a concise descriptio
    - Read the ticket and any relevant task artifacts.
    - Read the complete PR diff and enough surrounding code to understand behavior and ownership.
    - Use `gh pr view` to collect PR metadata and changed files.
-   - Read `{SKILLBASE}/references/show-me.md` for the visual-outline conventions used in the PR body.
+   - Read `{SKILLBASE}/references/show-me.md` for the visual-outline conventions used in the PR body. A PR body renders only Markdown and Mermaid, so skip its HTML artifact option.
 
 4. Write the PR description using the template:
    - Keep **Why the change** to exactly one sentence.
@@ -40,13 +40,13 @@ Create or update the pull request for the current task with a concise descriptio
    - optionaL: if you are aware of a ticket id/url, a humanlayer task url, or related plan/document urls, or other relevant links, include them in the header, otherwise omit the header
 
 5. Save and publish the description:
-   - Use `.humanlayer/tasks/{task-slug}/pr-description.md` when the task directory exists; otherwise use `.humanlayer/tasks/pr-{number}/description.md`.
+   - Write the description to `/tmp/visual-pr/{repo}-pr-{number}.md`, outside the repository. Do not create or write task directories (such as `.humanlayer/tasks/`) for it: the PR body is the record.
    - Update the PR with `gh pr edit {number} --body-file {output-path}`.
    - Confirm the update succeeded.
 
 6. Report completion:
    - Read `{SKILLBASE}/references/describe_pr_final_answer.md`.
-   - Respond using that final answer template with the PR URL, saved description URL, and concise list of changed files.
+   - Respond using that final answer template with the PR URL, saved description path, and concise list of changed files.
 
 Always read and follow `{SKILLBASE}/references/pr_description_template.md`. Do not expand the PR body beyond that template.
 
