@@ -1,7 +1,7 @@
 ### Status
 
 - PR: [#{number} - {title}]({pr_url})
-- Description saved: `/tmp/visual-pr/{repo}-pr-{number}.md`
+- Description saved: `{output-path}`
 - Ticket: [{TICKET_ID}]({ticket_url}) (if applicable)
 
 ### Summary

@@ -40,7 +40,9 @@ Create or update the pull request for the current task with a concise descriptio
    - optionaL: if you are aware of a ticket id/url, a humanlayer task url, or related plan/document urls, or other relevant links, include them in the header, otherwise omit the header
 
 5. Save and publish the description:
-   - Write the description to `/tmp/visual-pr/{repo}-pr-{number}.md`, outside the repository. Do not create or write task directories (such as `.humanlayer/tasks/`) for it: the PR body is the record.
+   - Look for the task's directory in `.agents/artifacts/`, the way the `rpi` skill does: a directory whose name matches the current branch (with `/` replaced by `-`) or whose documents match this task.
+   - When the task directory exists, save to `.agents/artifacts/{task-dir}/pr-description.md`.
+   - Otherwise save to `.agents/pr-descriptions/pr-{number}.md`. Never create a task directory for a PR description, in `.agents/artifacts/` or `.humanlayer/tasks/`: tools that list tasks from those folders would show it as a new task.
    - Update the PR with `gh pr edit {number} --body-file {output-path}`.
    - Confirm the update succeeded.
 
